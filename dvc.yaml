@@ -5,6 +5,7 @@ stages:
     deps:
       - src/preprocess.py
       - data/raw/tickets.csv
+      - params.yaml
     outs:
       - data/processed/train.csv
       - data/processed/test.csv
@@ -13,6 +14,7 @@ stages:
     cmd: python src/train.py
     deps:
       - src/train.py
+      - params.yaml
       - data/processed/train.csv
       - data/processed/test.csv
     outs:
